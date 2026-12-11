@@ -4,6 +4,11 @@
 
 版本需求： Blockbench 5.1+
 
+## 下载
+
+- 最新版本：[Releases](https://github.com/Nacalpha/blockbench-fpcamera/releases/latest)
+- 当前版本 v1.0.0：[发布页](https://github.com/Nacalpha/blockbench-fpcamera/releases/tag/v1.0.0) · [直接下载 `first_person_camera.js`](https://github.com/Nacalpha/blockbench-fpcamera/releases/download/v1.0.0/first_person_camera.js)
+
 ![一人称视角](assets/first_person_view_2.png)
 ![角度菜单](assets/angle_menu.png)
 
@@ -36,12 +41,15 @@
 
 任选一种：
 
-1. **从文件加载**：下载 `plugins/first_person_camera/first_person_camera.js` → Blockbench `文件` → `插件` → `从文件加载插件`
-2. **从 URL 加载**：`文件` → `插件` → `从 URL 加载插件`，填入本仓库中 js 文件的 raw 地址
-3. **安装包**：把 `plugins/first_person_camera/` 整个文件夹放到 Blockbench 的插件目录（`--userData` 指定目录下的 `plugins/`）
+1. **从文件加载（推荐）**：从 [Releases](https://github.com/Nacalpha/blockbench-fpcamera/releases/tag/v1.0.0) 下载 [`first_person_camera.js`](https://github.com/Nacalpha/blockbench-fpcamera/releases/download/v1.0.0/first_person_camera.js) → Blockbench `文件` → `插件` → `从文件加载插件`
+2. **从 URL 加载**：`文件` → `插件` → `从 URL 加载插件`，填入本仓库中 js 文件的 raw 地址：
+   ```
+   https://raw.githubusercontent.com/Nacalpha/blockbench-fpcamera/main/plugins/first_person_camera/first_person_camera.js
+   ```
+3. **安装包**：把仓库中的 [`plugins/first_person_camera/`](https://github.com/Nacalpha/blockbench-fpcamera/tree/main/plugins/first_person_camera) 整个文件夹放到 Blockbench 的插件目录（`--userData` 指定目录下的 `plugins/`）
 
 > 插件 ID 必须与文件名一致：`first_person_camera.js` → `first_person_camera`。
-> 如果手动下载单个 js 文件，请把同目录的 `icon.png` 一起复制过去（否则插件列表里的图标会加载失败，不影响功能）。
+> Release 里目前只有 `first_person_camera.js`：如果想要插件列表里显示自定义图标，把仓库中的 [`icon.png`](https://github.com/Nacalpha/blockbench-fpcamera/blob/main/plugins/first_person_camera/icon.png) 下载到同一目录即可（缺失只影响图标，不影响功能）。
 > 已在 Blockbench 5.2.4（Windows）上验证。
 
 ## 使用
