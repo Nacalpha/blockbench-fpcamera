@@ -1,9 +1,10 @@
 # 第一人称摄像机视角 (First Person Camera View)
 
-Blockbench 插件 · 一键把预览相机定位到一人称视线原点，按游戏窗口画幅裁切预览，并可视化一人称视野范围 · 需要 Blockbench 5.1+
+Blockbench 插件，一键把预览相机定位到一人称视线原点，按游戏窗口画幅裁切预览，并可视化一人称视野范围
+版本需求： Blockbench 5.1+
 
+![一人称视角](assets/first_person_view_2.png)
 ![角度菜单](assets/angle_menu.png)
-![一人称视角](assets/first_person_view.png)
 
 ## 功能
 
