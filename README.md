@@ -28,6 +28,8 @@ Blockbench 插件 · 一键把预览相机定位到原版玩家视线原点，�
 3. **安装包**：把 `plugins/first_person_camera/` 整个文件夹放到 Blockbench 的插件目录（`--userData` 指定目录下的 `plugins/`）
 
 > 插件 ID 必须与文件名一致：`first_person_camera.js` → `first_person_camera`。
+> 如果手动下载单个 js 文件，请把同目录的 `icon.png` 一起复制过去（否则插件列表里的图标会加载失败，不影响功能）。
+> 已在 Blockbench 5.2.4（Windows）上验证。
 
 ## 使用
 
