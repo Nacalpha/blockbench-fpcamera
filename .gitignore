@@ -1,0 +1,8 @@
+# 开发与验证用的临时目录（参考插件解包、Blockbench 源码、CDP 测试脚本等）
+_dev/
+
+# 依赖与打包产物
+node_modules/
+*.zip
+.DS_Store
+Thumbs.db

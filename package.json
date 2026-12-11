@@ -1,0 +1,9 @@
+{
+	"name": "blockbench-first-person-camera",
+	"version": "1.0.0",
+	"description": "Blockbench plugin: one-click first person camera view with a game window crop frame",
+	"private": true,
+	"scripts": {
+		"check": "node --check plugins/first_person_camera/first_person_camera.js"
+	}
+}
