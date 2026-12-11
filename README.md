@@ -61,7 +61,9 @@ fpcamera/
 │  └─ first_person_camera/
 │     ├─ first_person_camera.js   # 插件本体（单文件，无需构建）
 │     ├─ about.md                 # 插件详情页（插件商店格式）
-│     └─ icon.png                 # 插件图标
+│     ├─ icon.png                 # 插件图标
+│     ├─ LICENSE                  # 许可证副本（随插件目录分发）
+│     └─ NOTICE                   # 第三方声明副本（随插件目录分发）
 ├─ assets/                        # README 截图
 ├─ _dev/                          # 本地验证脚本与参考插件（已 gitignore）
 ├─ LICENSE
@@ -71,6 +73,7 @@ fpcamera/
 ```
 
 - 修改 `first_person_camera.js` 后，在 Blockbench 里 `文件` → `插件` → `重新加载插件`（或 `Plugins.devReload()`）即可生效。
+- 发布到 [blockbench-plugins](https://github.com/JannisX11/blockbench-plugins) 时保持 `plugins/first_person_camera/` 目录结构不变：Blockbench 只会加载 js / about.md / icon.png，额外的 `LICENSE`、`NOTICE` 不会被加载，但会随目录一起分发，正好满足 Apache-2.0 的「随分发提供许可证副本」要求。
 - `_dev/test/` 下有本次开发使用的 CDP 自动化验证脚本（启动隔离的 Blockbench 实例并检查相机、画幅、视线线框、菜单、卸载/重载行为），不随插件发布。
 
 ## 许可
@@ -85,7 +88,7 @@ fpcamera/
 
 ### 第三方声明
 
-完整声明见 [NOTICE](NOTICE)：
+完整声明见 [NOTICE](NOTICE)（插件目录内也有一份 [`plugins/first_person_camera/NOTICE`](plugins/first_person_camera/NOTICE)，随插件一起分发）：
 
 - **参考插件 [blockbench-bedrock-attachable](https://github.com/Dofes/blockbench-bedrock-attachable)**（Dofes，Apache-2.0）：
   其仓库只有 `LICENSE`、没有 `NOTICE` 文件。本项目是**独立实现，没有复制其代码**，只参考了一人称相机、游戏画幅裁切、橙色视线线框的思路与以下参数：视线高度 1.62001 格 × 16、FOV 70、线框距离 12。

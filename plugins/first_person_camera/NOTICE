@@ -1,0 +1,34 @@
+First Person Camera View (Blockbench plugin)
+Copyright 2026 NacalAlpha
+
+This distribution is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+Third-party notices
+-------------------
+
+This plugin is an independent implementation. No source code from the projects
+listed below is included in this distribution. They are credited because their
+behavior, values or APIs were used as a reference.
+
+1. blockbench-bedrock-attachable
+   Author: Dofes
+   https://github.com/Dofes/blockbench-bedrock-attachable
+   License: Apache License, Version 2.0
+
+   Referenced for the first person camera idea, the game window crop frame and
+   the orange view frustum marker. The following values were taken as reference
+   data: player eye height (1.62001 blocks * 16 units), vanilla FOV (70) and the
+   view frustum distance (12 units). No code was copied.
+
+2. Blockbench
+   Author: JannisX11 and contributors
+   https://github.com/JannisX11/blockbench
+   License: GNU General Public License v3.0
+
+   Blockbench is the host application. This plugin only uses the public
+   Blockbench plugin API at runtime; no Blockbench source code is included in
+   this distribution. The local development folder `_dev/` (excluded from this
+   repository via .gitignore) contains extracted Blockbench sources for
+   debugging only and must not be redistributed without complying with the
+   GNU General Public License v3.0.
