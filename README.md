@@ -65,6 +65,7 @@ fpcamera/
 ├─ assets/                        # README 截图
 ├─ _dev/                          # 本地验证脚本与参考插件（已 gitignore）
 ├─ LICENSE
+├─ NOTICE
 ├─ package.json
 └─ README.md
 ```
@@ -74,7 +75,23 @@ fpcamera/
 
 ## 许可
 
-[Apache License 2.0](LICENSE)
+本项目以 **[Apache License 2.0](LICENSE)** 发布（源码、`about.md`、图标与文档同一许可）。
+
+简单说明（以 LICENSE 原文为准）：
+
+- **允许**：商业使用、修改、再分发（包括闭源分发）、专利授权。
+- **需要**：保留版权与许可声明（源码头部保留 `SPDX-License-Identifier: Apache-2.0` 与版权行）、随分发提供 LICENSE 副本、修改过的文件要注明已修改、若项目含 NOTICE 文件需一并保留。
+- **不提供担保**，且不得借原作者或 Blockbench 的名义做背书（商标条款）。
+
+### 第三方声明
+
+完整声明见 [NOTICE](NOTICE)：
+
+- **参考插件 [blockbench-bedrock-attachable](https://github.com/Dofes/blockbench-bedrock-attachable)**（Dofes，Apache-2.0）：
+  其仓库只有 `LICENSE`、没有 `NOTICE` 文件。本项目是**独立实现，没有复制其代码**，只参考了一人称相机、游戏画幅裁切、橙色视线线框的思路与以下参数：视线高度 1.62001 格 × 16、FOV 70、线框距离 12。
+- **Blockbench**（GPL-3.0，宿主程序）：本项目不包含 Blockbench 源码，只在运行时调用其插件 API。
+  `_dev/blockbench-5.2.4-src/`（本地调试用的源码副本，已被 `.gitignore` 排除）属于 GPL-3.0 代码，**不要**把它随插件一起分发；若确实需要分发，须遵守 GPL-3.0。
+- **交付物中的 Apache-2.0 与 GPL-3.0 并不冲突**：Apache-2.0 与 GPLv3 兼容（Apache 代码可并入 GPLv3 项目），而本插件是独立作品，两者不会混合分发。
 
 ## 致谢
 
