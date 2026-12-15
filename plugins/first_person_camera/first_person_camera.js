@@ -56,6 +56,8 @@
 	const MAX_FOV = 170;
 	const MIN_EYE_HEIGHT = 0.1;
 	const MAX_EYE_HEIGHT = 512;
+	const MIN_OFFSET = -512;
+	const MAX_OFFSET = 512;
 	const DEFAULT_SIZE = [1920, 1080];
 	const RATIO_PRESETS = {
 		'16_9': [16, 9],
@@ -78,7 +80,7 @@
 		'- Open the preview panel menu (⋮) → Angle → **First person view**.',
 		'- The camera jumps to the configured player eye height (vanilla 1.62001 blocks) with the configured FOV (70 by default).',
 		'- The viewport is cropped to the game window aspect ratio and framed with a crop border.',
-		'- Use **First person view settings** (last entry of the angle submenu) to change the framing, the eye height (vanilla 25.92 or the native attachable preset 27.41), the FOV, and to show the orange view frustum.',
+		'- Use **First person view settings** (last entry of the angle submenu) to change the framing, the eye height (vanilla 25.92 or the native attachable preset 27.41), the FOV, the horizontal / vertical camera offset, and to show the orange view frustum.',
 		'- Pick any other angle preset to leave the cropped view.',
 		'',
 		'## Notes',
@@ -95,7 +97,7 @@
 		'- 打开预览面板菜单（⋮）→ 角度 → **一人称位置**。',
 		'- 相机移动到设置的视线高度（原版 1.62001 格），并使用设置的垂直视野（默认 70°）。',
 		'- 预览画面按游戏窗口宽高比裁切，并显示裁切框。',
-		'- 角度子菜单最后一项「一人称视角设置」可以调整画幅、视线高度（原版 25.92 或 Blockbench 附着物预设 27.41）、FOV，以及显示橙色视线线框。',
+		'- 角度子菜单最后一项「一人称视角设置」可以调整画幅、视线高度（原版 25.92 或 Blockbench 附着物预设 27.41）、FOV、摄像机水平 / 竖直偏移，以及显示橙色视线线框。',
 		'- 选择其他角度即可退出裁切视图。',
 		'',
 		'## 说明',
@@ -113,6 +115,7 @@
 			'first_person_camera.preset': 'First person view',
 			'first_person_camera.settings.action': 'First person view settings',
 			'first_person_camera.settings.summary': 'Framing %0 × %1 (%2) · Eye height %3 · FOV %4',
+			'first_person_camera.settings.offset_summary': ' · Offset %0 / %1',
 			'first_person_camera.settings.desc': 'Framing, eye height, FOV and view frustum of the first person view',
 			'first_person_camera.menu.title': 'First person',
 			'first_person_camera.dialog.title': 'First person view settings',
@@ -123,11 +126,12 @@
 			'first_person_camera.dialog.eye.attachable': 'Attachable preset (27.41)',
 			'first_person_camera.dialog.eye.custom': 'Custom',
 			'first_person_camera.dialog.fov': 'FOV (default 70)',
+			'first_person_camera.dialog.offset_h': 'Horizontal offset (16 = 1 block)',
+			'first_person_camera.dialog.offset_v': 'Vertical offset (16 = 1 block)',
 			'first_person_camera.dialog.enabled': 'Show crop frame',
 			'first_person_camera.dialog.ratio': 'Common ratios',
 			'first_person_camera.dialog.custom': 'Custom',
-			'first_person_camera.dialog.width': 'Width',
-			'first_person_camera.dialog.height': 'Height',
+			'first_person_camera.dialog.size': 'Width × Height',
 			'first_person_camera.dialog.wireframe': 'Show view frustum',
 			'first_person_camera.message.invalid': 'Invalid settings',
 			'first_person_camera.message.applied': 'Framing %0 × %1 (%2), eye height %3, FOV %4',
@@ -140,6 +144,7 @@
 			'first_person_camera.preset': '一人称位置',
 			'first_person_camera.settings.action': '一人称视角设置',
 			'first_person_camera.settings.summary': '画幅 %0 × %1（%2）· 视线高度 %3 · FOV %4',
+			'first_person_camera.settings.offset_summary': ' · 偏移 %0 / %1',
 			'first_person_camera.settings.desc': '设置一人称视角的画幅、视线高度、FOV 与视线线框',
 			'first_person_camera.menu.title': '第一人称',
 			'first_person_camera.dialog.title': '一人称视角设置',
@@ -150,11 +155,12 @@
 			'first_person_camera.dialog.eye.attachable': '附着物预设（27.41）',
 			'first_person_camera.dialog.eye.custom': '自定义',
 			'first_person_camera.dialog.fov': '视野 FOV（默认 70）',
+			'first_person_camera.dialog.offset_h': '水平偏移（16 = 1 格）',
+			'first_person_camera.dialog.offset_v': '竖直偏移（16 = 1 格）',
 			'first_person_camera.dialog.enabled': '显示裁切框',
 			'first_person_camera.dialog.ratio': '常用比例',
 			'first_person_camera.dialog.custom': '自定义',
-			'first_person_camera.dialog.width': '宽',
-			'first_person_camera.dialog.height': '高',
+			'first_person_camera.dialog.size': '宽 × 高',
 			'first_person_camera.dialog.wireframe': '显示视线线框',
 			'first_person_camera.message.invalid': '设置数值不合理',
 			'first_person_camera.message.applied': '画幅 %0 × %1（%2），视线高度 %3，FOV %4',
@@ -167,6 +173,7 @@
 			'first_person_camera.preset': '一人稱位置',
 			'first_person_camera.settings.action': '一人稱視角設定',
 			'first_person_camera.settings.summary': '畫幅 %0 × %1（%2）· 視線高度 %3 · FOV %4',
+			'first_person_camera.settings.offset_summary': ' · 偏移 %0 / %1',
 			'first_person_camera.settings.desc': '設定一人稱視角的畫幅、視線高度、FOV 與視線線框',
 			'first_person_camera.menu.title': '第一人稱',
 			'first_person_camera.dialog.title': '一人稱視角設定',
@@ -177,11 +184,12 @@
 			'first_person_camera.dialog.eye.attachable': '附著物預設（27.41）',
 			'first_person_camera.dialog.eye.custom': '自訂',
 			'first_person_camera.dialog.fov': '視野 FOV（預設 70）',
+			'first_person_camera.dialog.offset_h': '水平偏移（16 = 1 格）',
+			'first_person_camera.dialog.offset_v': '垂直偏移（16 = 1 格）',
 			'first_person_camera.dialog.enabled': '顯示裁切框',
 			'first_person_camera.dialog.ratio': '常用比例',
 			'first_person_camera.dialog.custom': '自訂',
-			'first_person_camera.dialog.width': '寬',
-			'first_person_camera.dialog.height': '高',
+			'first_person_camera.dialog.size': '寬 × 高',
 			'first_person_camera.dialog.wireframe': '顯示視線線框',
 			'first_person_camera.message.invalid': '設定數值不合理',
 			'first_person_camera.message.applied': '畫幅 %0 × %1（%2），視線高度 %3，FOV %4',
@@ -235,6 +243,9 @@
 	function isUsableEyeHeight(height) {
 		return typeof height == 'number' && isFinite(height) && height > MIN_EYE_HEIGHT && height <= MAX_EYE_HEIGHT;
 	}
+	function isUsableOffset(offset) {
+		return typeof offset == 'number' && isFinite(offset) && offset >= MIN_OFFSET && offset <= MAX_OFFSET;
+	}
 	function roundTo(value, decimals) {
 		let factor = Math.pow(10, decimals);
 		return Math.round(value * factor) / factor;
@@ -248,6 +259,8 @@
 			size: DEFAULT_SIZE.slice(),
 			eye_height: VANILLA_EYE_HEIGHT,
 			fov: VANILLA_FOV,
+			offset_h: 0,
+			offset_v: 0,
 			wireframe: false
 		};
 		try {
@@ -261,6 +274,8 @@
 				if (raw.enabled === false) settings.enabled = false;
 				if (isUsableEyeHeight(Number(raw.eye_height))) settings.eye_height = Number(raw.eye_height);
 				if (isUsableFov(Number(raw.fov))) settings.fov = Number(raw.fov);
+				if (isUsableOffset(Number(raw.offset_h))) settings.offset_h = Number(raw.offset_h);
+				if (isUsableOffset(Number(raw.offset_v))) settings.offset_v = Number(raw.offset_v);
 				if (raw.wireframe === true) settings.wireframe = true;
 			}
 		} catch (err) {
@@ -316,13 +331,23 @@
 	}
 
 	// MARK: Camera preset
+	// World position of the eye. The horizontal / vertical offsets shift the camera
+	// in the X / Y direction while the view direction stays +Z.
+	function cameraEye() {
+		return [framing.offset_h, framing.eye_height + framing.offset_v, 0];
+	}
+	function cameraTarget() {
+		let eye = cameraEye();
+		return [eye[0], eye[1], 32];
+	}
+
 	const preset = {
 		id: PRESET_ID,
 		// A translation key: the preview menu passes preset names through tl().
 		name: 'first_person_camera.preset',
 		condition: () => true,
-		position: [0, framing.eye_height, 0],
-		target: [0, framing.eye_height, 32],
+		position: cameraEye(),
+		target: cameraTarget(),
 		projection: 'perspective',
 		fov: framing.fov,
 		aspect_ratio: presetAspect(),
@@ -373,8 +398,8 @@
 	}
 
 	function applySettings() {
-		preset.position = [0, framing.eye_height, 0];
-		preset.target = [0, framing.eye_height, 32];
+		preset.position = cameraEye();
+		preset.target = cameraTarget();
 		preset.fov = framing.fov;
 		preset.aspect_ratio = presetAspect();
 		refreshViewMarker();
@@ -425,7 +450,7 @@
 		if (typeof THREE == 'undefined' || typeof Canvas == 'undefined' || !Canvas.scene) return;
 		disposeViewMarker();
 
-		let eye = [0, framing.eye_height, 0];
+		let eye = cameraEye();
 		let aspect = aspectValue();
 		let half_height = Math.tan(Math.PI / 180 * framing.fov / 2) * FRUSTUM_DISTANCE;
 		let half_width = half_height * aspect;
@@ -466,16 +491,23 @@
 
 	// MARK: Preview panel menu entry
 	function buildSettingsMenuItem() {
+		let description = tr('first_person_camera.settings.summary', [
+			framing.size[0],
+			framing.size[1],
+			ratioText(framing.size[0], framing.size[1]),
+			formatNumber(framing.eye_height),
+			formatNumber(framing.fov)
+		]);
+		if (framing.offset_h || framing.offset_v) {
+			description += tr('first_person_camera.settings.offset_summary', [
+				formatNumber(framing.offset_h),
+				formatNumber(framing.offset_v)
+			]);
+		}
 		return {
 			icon: 'tune',
 			name: tr('first_person_camera.settings.action'),
-			description: tr('first_person_camera.settings.summary', [
-				framing.size[0],
-				framing.size[1],
-				ratioText(framing.size[0], framing.size[1]),
-				formatNumber(framing.eye_height),
-				formatNumber(framing.fov)
-			]),
+			description: description,
 			click() {
 				openSettingsDialog();
 			}
@@ -537,7 +569,6 @@
 			settings_dialog = null;
 		}
 		let last_eye_preset = eyePresetKeyFor(framing.eye_height);
-		let last_eye_height = framing.eye_height;
 
 		settings_dialog = new Dialog({
 			id: `${PLUGIN_ID}_settings`,
@@ -564,7 +595,8 @@
 					value: roundTo(framing.eye_height, 2),
 					step: 0.01,
 					min: MIN_EYE_HEIGHT,
-					max: MAX_EYE_HEIGHT
+					max: MAX_EYE_HEIGHT,
+					condition: result => result.eye_preset == 'custom'
 				},
 				fov: {
 					type: 'number',
@@ -574,36 +606,47 @@
 					min: MIN_FOV,
 					max: MAX_FOV
 				},
-				enabled: {
-					type: 'checkbox',
-					label: 'first_person_camera.dialog.enabled',
-					value: framing.enabled
+				offset_h: {
+					type: 'number',
+					label: 'first_person_camera.dialog.offset_h',
+					value: roundTo(framing.offset_h, 2),
+					step: 0.01,
+					min: MIN_OFFSET,
+					max: MAX_OFFSET
+				},
+				offset_v: {
+					type: 'number',
+					label: 'first_person_camera.dialog.offset_v',
+					value: roundTo(framing.offset_v, 2),
+					step: 0.01,
+					min: MIN_OFFSET,
+					max: MAX_OFFSET
 				},
 				preset: {
 					type: 'inline_select',
 					label: 'first_person_camera.dialog.ratio',
 					value: ratioKeyFor(framing.size),
 					options: {
-						custom: 'first_person_camera.dialog.custom',
 						'16_9': '16:9',
 						'16_10': '16:10',
 						'21_9': '21:9',
-						'4_3': '4:3'
+						'4_3': '4:3',
+						custom: 'first_person_camera.dialog.custom'
 					}
 				},
-				width: {
-					type: 'number',
-					label: 'first_person_camera.dialog.width',
-					value: framing.size[0],
+				size: {
+					type: 'vector',
+					label: 'first_person_camera.dialog.size',
+					dimensions: 2,
+					value: framing.size.slice(),
 					step: 1,
-					min: 1
+					min: 1,
+					condition: result => result.preset == 'custom'
 				},
-				height: {
-					type: 'number',
-					label: 'first_person_camera.dialog.height',
-					value: framing.size[1],
-					step: 1,
-					min: 1
+				enabled: {
+					type: 'checkbox',
+					label: 'first_person_camera.dialog.enabled',
+					value: framing.enabled
 				},
 				wireframe: {
 					type: 'checkbox',
@@ -612,44 +655,34 @@
 				}
 			},
 			onFormChange(result) {
-				// Eye height presets fill the number field (and vice versa).
-				let height = Number(result.eye_height);
+				// Eye height presets fill the (hidden) number field.
 				if (result.eye_preset !== last_eye_preset) {
 					last_eye_preset = result.eye_preset;
 					let target = EYE_HEIGHT_PRESETS[last_eye_preset];
 					if (target != null) {
-						last_eye_height = target;
 						this.setFormValues({ eye_height: target }, false);
-						return;
-					}
-				}
-				if (Math.abs(height - last_eye_height) > 0.000001) {
-					last_eye_height = height;
-					let key = eyePresetKeyFor(height);
-					if (key !== result.eye_preset) {
-						last_eye_preset = key;
-						this.setFormValues({ eye_preset: key }, false);
 					}
 				}
 
-				// Common ratio presets fill the width/height fields.
+				// Common ratio presets fill the (hidden) width/height fields.
 				let ratio_preset = RATIO_PRESETS[result.preset];
 				if (!ratio_preset) return;
 				let [w, h] = ratio_preset;
-				let current = Number(result.width) / Number(result.height);
+				let size = result.size || [0, 0];
+				let current = Number(size[0]) / Number(size[1]);
 				if (!(Math.abs(current - w / h) < 0.0001)) {
-					this.setFormValues({
-						width: w * 120,
-						height: h * 120
-					}, false);
+					this.setFormValues({ size: [w * 120, h * 120] }, false);
 				}
 			},
 			onConfirm(result) {
-				let w = Math.round(Number(result.width));
-				let h = Math.round(Number(result.height));
+				let size = result.size || [0, 0];
+				let w = Math.round(Number(size[0]));
+				let h = Math.round(Number(size[1]));
 				let ratio = w / h;
 				let eye_height = Number(result.eye_height);
 				let fov = Number(result.fov);
+				let offset_h = Number(result.offset_h);
+				let offset_v = Number(result.offset_v);
 				if (!(w > 0 && h > 0 && isUsableRatio(ratio))) {
 					Blockbench.showQuickMessage(tr('first_person_camera.message.invalid'), 2500);
 					return;
@@ -662,10 +695,16 @@
 					Blockbench.showQuickMessage(tr('first_person_camera.message.invalid'), 2500);
 					return;
 				}
+				if (!isUsableOffset(offset_h) || !isUsableOffset(offset_v)) {
+					Blockbench.showQuickMessage(tr('first_person_camera.message.invalid'), 2500);
+					return;
+				}
 				framing.enabled = result.enabled !== false;
 				framing.size = [w, h];
 				framing.eye_height = roundTo(eye_height, 2);
 				framing.fov = roundTo(fov, 2);
+				framing.offset_h = roundTo(offset_h, 2);
+				framing.offset_v = roundTo(offset_v, 2);
 				framing.wireframe = result.wireframe === true;
 				saveSettings();
 				applySettings();
@@ -691,14 +730,14 @@
 		icon: 'icon.png',
 		about: tr('first_person_camera.about'),
 		tags: ['Minecraft', 'Utility'],
-		version: '1.0.0',
+		version: '1.1.0',
 		min_version: '5.1.0',
 		variant: 'both',
 		creation_date: '2026-12-11',
 		onload() {
 			framing = loadSettings();
-			preset.position = [0, framing.eye_height, 0];
-			preset.target = [0, framing.eye_height, 32];
+			preset.position = cameraEye();
+			preset.target = cameraTarget();
 			preset.fov = framing.fov;
 			preset.aspect_ratio = presetAspect();
 			if (typeof DefaultCameraPresets != 'undefined') {
