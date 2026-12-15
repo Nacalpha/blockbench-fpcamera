@@ -467,6 +467,11 @@
 		let cross = 1.5;
 		line([eye[0] - cross, eye[1], eye[2]], [eye[0] + cross, eye[1], eye[2]]);
 		line([eye[0], eye[1] - cross, eye[2]], [eye[0], eye[1] + cross, eye[2]]);
+		// Same cross at the center of the far rectangle. In the first person view it
+		// lands in the middle of the frame.
+		let center = [eye[0], eye[1], eye[2] + FRUSTUM_DISTANCE];
+		line([center[0] - cross, center[1], center[2]], [center[0] + cross, center[1], center[2]]);
+		line([center[0], center[1] - cross, center[2]], [center[0], center[1] + cross, center[2]]);
 
 		let geometry = new THREE.BufferGeometry();
 		geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
