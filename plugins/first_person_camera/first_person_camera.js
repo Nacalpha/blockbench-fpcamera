@@ -119,15 +119,14 @@
 			'first_person_camera.settings.desc': 'Framing, eye height, FOV and view frustum of the first person view',
 			'first_person_camera.menu.title': 'First person',
 			'first_person_camera.dialog.title': 'First person view settings',
-			'first_person_camera.dialog.info': 'The crop frame simulates the game window: the first person view is cropped to this aspect ratio. "Show view frustum" draws the orange first person view volume in the scene.',
+			'first_person_camera.dialog.info': 'The crop frame simulates the game window: the first person view is cropped to this aspect ratio. "Show view frustum" draws the orange first person view volume in the scene. Heights and offsets use model units (16 = 1 block).',
 			'first_person_camera.dialog.eye_preset': 'Eye height presets',
-			'first_person_camera.dialog.eye_height': 'Eye height (16 = 1 block)',
+			'first_person_camera.dialog.eye_height': 'Eye height',
 			'first_person_camera.dialog.eye.default': 'Default (25.92)',
 			'first_person_camera.dialog.eye.attachable': 'Attachable preset (27.41)',
 			'first_person_camera.dialog.eye.custom': 'Custom',
 			'first_person_camera.dialog.fov': 'FOV (default 70)',
-			'first_person_camera.dialog.offset_h': 'Horizontal offset (16 = 1 block)',
-			'first_person_camera.dialog.offset_v': 'Vertical offset (16 = 1 block)',
+			'first_person_camera.dialog.offset': 'Horizontal / vertical offset',
 			'first_person_camera.dialog.enabled': 'Show crop frame',
 			'first_person_camera.dialog.ratio': 'Common ratios',
 			'first_person_camera.dialog.custom': 'Custom',
@@ -148,15 +147,14 @@
 			'first_person_camera.settings.desc': '设置一人称视角的画幅、视线高度、FOV 与视线线框',
 			'first_person_camera.menu.title': '第一人称',
 			'first_person_camera.dialog.title': '一人称视角设置',
-			'first_person_camera.dialog.info': '裁切框用于模拟游戏窗口画幅：一人称视角会按该宽高比裁切预览画面。勾选「显示视线线框」会在场景中画出橙色的一人称视野范围。',
+			'first_person_camera.dialog.info': '裁切框用于模拟游戏窗口画幅：一人称视角会按该宽高比裁切预览画面。勾选「显示视线线框」会在场景中画出橙色的一人称视野范围。视线高度与偏移使用模型单位（16 = 1 格）。',
 			'first_person_camera.dialog.eye_preset': '视线高度预设',
-			'first_person_camera.dialog.eye_height': '视线高度（16 = 1 格）',
+			'first_person_camera.dialog.eye_height': '视线高度',
 			'first_person_camera.dialog.eye.default': '默认（25.92）',
 			'first_person_camera.dialog.eye.attachable': '附着物预设（27.41）',
 			'first_person_camera.dialog.eye.custom': '自定义',
-			'first_person_camera.dialog.fov': '视野 FOV（默认 70）',
-			'first_person_camera.dialog.offset_h': '水平偏移（16 = 1 格）',
-			'first_person_camera.dialog.offset_v': '竖直偏移（16 = 1 格）',
+			'first_person_camera.dialog.fov': 'FOV（默认 70）',
+			'first_person_camera.dialog.offset': '水平 / 竖直偏移',
 			'first_person_camera.dialog.enabled': '显示裁切框',
 			'first_person_camera.dialog.ratio': '常用比例',
 			'first_person_camera.dialog.custom': '自定义',
@@ -177,15 +175,14 @@
 			'first_person_camera.settings.desc': '設定一人稱視角的畫幅、視線高度、FOV 與視線線框',
 			'first_person_camera.menu.title': '第一人稱',
 			'first_person_camera.dialog.title': '一人稱視角設定',
-			'first_person_camera.dialog.info': '裁切框用於模擬遊戲視窗畫幅：一人稱視角會依該寬高比裁切預覽畫面。勾選「顯示視線線框」會在場景中畫出橙色的一人稱視野範圍。',
+			'first_person_camera.dialog.info': '裁切框用於模擬遊戲視窗畫幅：一人稱視角會依該寬高比裁切預覽畫面。勾選「顯示視線線框」會在場景中畫出橙色的一人稱視野範圍。視線高度與偏移使用模型單位（16 = 1 格）。',
 			'first_person_camera.dialog.eye_preset': '視線高度預設',
-			'first_person_camera.dialog.eye_height': '視線高度（16 = 1 格）',
+			'first_person_camera.dialog.eye_height': '視線高度',
 			'first_person_camera.dialog.eye.default': '預設（25.92）',
 			'first_person_camera.dialog.eye.attachable': '附著物預設（27.41）',
 			'first_person_camera.dialog.eye.custom': '自訂',
-			'first_person_camera.dialog.fov': '視野 FOV（預設 70）',
-			'first_person_camera.dialog.offset_h': '水平偏移（16 = 1 格）',
-			'first_person_camera.dialog.offset_v': '垂直偏移（16 = 1 格）',
+			'first_person_camera.dialog.fov': 'FOV（預設 70）',
+			'first_person_camera.dialog.offset': '水平 / 垂直偏移',
 			'first_person_camera.dialog.enabled': '顯示裁切框',
 			'first_person_camera.dialog.ratio': '常用比例',
 			'first_person_camera.dialog.custom': '自訂',
@@ -573,7 +570,7 @@
 		settings_dialog = new Dialog({
 			id: `${PLUGIN_ID}_settings`,
 			title: 'first_person_camera.dialog.title',
-			width: 520,
+			width: 560,
 			form: {
 				info: {
 					type: 'info',
@@ -606,18 +603,11 @@
 					min: MIN_FOV,
 					max: MAX_FOV
 				},
-				offset_h: {
-					type: 'number',
-					label: 'first_person_camera.dialog.offset_h',
-					value: roundTo(framing.offset_h, 2),
-					step: 0.01,
-					min: MIN_OFFSET,
-					max: MAX_OFFSET
-				},
-				offset_v: {
-					type: 'number',
-					label: 'first_person_camera.dialog.offset_v',
-					value: roundTo(framing.offset_v, 2),
+				offset: {
+					type: 'vector',
+					label: 'first_person_camera.dialog.offset',
+					dimensions: 2,
+					value: [roundTo(framing.offset_h, 2), roundTo(framing.offset_v, 2)],
 					step: 0.01,
 					min: MIN_OFFSET,
 					max: MAX_OFFSET
@@ -681,8 +671,9 @@
 				let ratio = w / h;
 				let eye_height = Number(result.eye_height);
 				let fov = Number(result.fov);
-				let offset_h = Number(result.offset_h);
-				let offset_v = Number(result.offset_v);
+				let offset = result.offset || [0, 0];
+				let offset_h = Number(offset[0]);
+				let offset_v = Number(offset[1]);
 				if (!(w > 0 && h > 0 && isUsableRatio(ratio))) {
 					Blockbench.showQuickMessage(tr('first_person_camera.message.invalid'), 2500);
 					return;
@@ -716,6 +707,14 @@
 			}
 		});
 		settings_dialog.show();
+		// Blockbench underestimates the width of CJK labels when it measures the label
+		// column, which makes Chinese labels wrap. Give a narrow column a little room.
+		if (settings_dialog.form && settings_dialog.form.node) {
+			let label_width = parseFloat(settings_dialog.form.node.style.getPropertyValue('--max_label_width')) || 0;
+			if (label_width > 0 && label_width < 140) {
+				settings_dialog.form.node.style.setProperty('--max_label_width', '140px');
+			}
+		}
 	}
 
 	// MARK: Plugin
