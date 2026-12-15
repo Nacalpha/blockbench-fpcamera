@@ -66,8 +66,8 @@
 		'4_3': [4, 3]
 	};
 	const EYE_HEIGHT_PRESETS = {
-		default: VANILLA_EYE_HEIGHT,
-		attachable: ATTACHABLE_EYE_HEIGHT
+		attachable: ATTACHABLE_EYE_HEIGHT,
+		vanilla: VANILLA_EYE_HEIGHT
 	};
 
 	// MARK: Translations
@@ -78,9 +78,9 @@
 		'',
 		'## Usage',
 		'- Preview panel menu (⋮) → Angle → **First person view**.',
-		'- The camera moves to the configured eye height (vanilla 1.62001 blocks) with the configured FOV (70 by default).',
+		'- The camera moves to the configured eye height (default: the native attachable preset 27.41) with the configured FOV (70 by default).',
 		'- The preview is cropped to the game window aspect ratio and gets a crop border.',
-		'- The last entry of the angle submenu, **First person view settings**, has the framing, eye height (vanilla 25.92 or the native attachable preset 27.41), FOV, horizontal / vertical offset, crop frame and orange view frustum.',
+		'- The last entry of the angle submenu, **First person view settings**, has the framing, eye height (default: native attachable preset 27.41; vanilla 25.92 is also available), FOV, horizontal / vertical offset, crop frame and orange view frustum.',
 		'- Any other angle preset leaves the cropped view.',
 		'',
 		'## Notes',
@@ -95,9 +95,9 @@
 		'',
 		'## 使用',
 		'- 预览面板菜单（⋮）→ 角度 → **一人称位置**。',
-		'- 相机移到设置的视线高度（原版 1.62001 格），FOV 默认 70°，可以改。',
+		'- 相机移到设置的视线高度（默认是 Blockbench 附着物预设 27.41），FOV 默认 70°，可以改。',
 		'- 预览按游戏窗口宽高比裁切，带裁切框。',
-		'- 角度子菜单最后一项 **一人称视角设置**：画幅、视线高度（原版 25.92 或 Blockbench 附着物预设 27.41）、FOV、水平 / 竖直偏移、裁切框、橙色视线线框都在这里。',
+		'- 角度子菜单最后一项 **一人称视角设置**：画幅、视线高度（默认 Blockbench 附着物预设 27.41，也有原版 25.92）、FOV、水平 / 竖直偏移、裁切框、橙色视线线框都在这里。',
 		'- 选别的角度就退出裁切视图。',
 		'',
 		'## 说明',
@@ -122,13 +122,13 @@
 			'first_person_camera.dialog.info': 'The crop frame mimics the game window: the preview is cropped to this aspect ratio. "Show view frustum" draws the orange view volume in the scene. Eye height and offsets use model units (16 = 1 block).',
 			'first_person_camera.dialog.eye_preset': 'Eye height presets',
 			'first_person_camera.dialog.eye_height': 'Eye height',
-			'first_person_camera.dialog.eye.default': 'Default (25.92)',
+			'first_person_camera.dialog.eye.vanilla': 'Eye height (25.92)',
 			'first_person_camera.dialog.eye.attachable': 'Attachable preset (27.41)',
 			'first_person_camera.dialog.eye.custom': 'Custom',
 			'first_person_camera.dialog.fov': 'FOV (default 70)',
 			'first_person_camera.dialog.offset': 'Horizontal / vertical offset',
 			'first_person_camera.dialog.enabled': 'Show crop frame',
-			'first_person_camera.dialog.ratio': 'Common ratios',
+			'first_person_camera.dialog.ratio': 'Crop ratio',
 			'first_person_camera.dialog.custom': 'Custom',
 			'first_person_camera.dialog.size': 'Width × Height',
 			'first_person_camera.dialog.wireframe': 'Show view frustum',
@@ -150,13 +150,13 @@
 			'first_person_camera.dialog.info': '裁切框模拟游戏窗口：按这里的宽高比裁切一人称视角的预览画面。勾选「显示视线线框」后，场景里会画出橙色的视野范围。视线高度和偏移的单位是模型单位，16 = 1 格。',
 			'first_person_camera.dialog.eye_preset': '视线高度预设',
 			'first_person_camera.dialog.eye_height': '视线高度',
-			'first_person_camera.dialog.eye.default': '默认（25.92）',
+			'first_person_camera.dialog.eye.vanilla': '视线高度（25.92）',
 			'first_person_camera.dialog.eye.attachable': '附着物预设（27.41）',
 			'first_person_camera.dialog.eye.custom': '自定义',
 			'first_person_camera.dialog.fov': 'FOV（默认 70）',
 			'first_person_camera.dialog.offset': '水平 / 竖直偏移',
 			'first_person_camera.dialog.enabled': '显示裁切框',
-			'first_person_camera.dialog.ratio': '常用比例',
+			'first_person_camera.dialog.ratio': '裁切比例',
 			'first_person_camera.dialog.custom': '自定义',
 			'first_person_camera.dialog.size': '宽 × 高',
 			'first_person_camera.dialog.wireframe': '显示视线线框',
@@ -178,13 +178,13 @@
 			'first_person_camera.dialog.info': '裁切框模擬遊戲視窗：依這裡的寬高比裁切一人稱視角的預覽畫面。勾選「顯示視線線框」後，場景裡會畫出橙色的視野範圍。視線高度與偏移的單位是模型單位，16 = 1 格。',
 			'first_person_camera.dialog.eye_preset': '視線高度預設',
 			'first_person_camera.dialog.eye_height': '視線高度',
-			'first_person_camera.dialog.eye.default': '預設（25.92）',
+			'first_person_camera.dialog.eye.vanilla': '視線高度（25.92）',
 			'first_person_camera.dialog.eye.attachable': '附著物預設（27.41）',
 			'first_person_camera.dialog.eye.custom': '自訂',
 			'first_person_camera.dialog.fov': 'FOV（預設 70）',
 			'first_person_camera.dialog.offset': '水平 / 垂直偏移',
 			'first_person_camera.dialog.enabled': '顯示裁切框',
-			'first_person_camera.dialog.ratio': '常用比例',
+			'first_person_camera.dialog.ratio': '裁切比例',
 			'first_person_camera.dialog.custom': '自訂',
 			'first_person_camera.dialog.size': '寬 × 高',
 			'first_person_camera.dialog.wireframe': '顯示視線線框',
@@ -254,7 +254,7 @@
 		let settings = {
 			enabled: true,
 			size: DEFAULT_SIZE.slice(),
-			eye_height: VANILLA_EYE_HEIGHT,
+			eye_height: ATTACHABLE_EYE_HEIGHT,
 			fov: VANILLA_FOV,
 			offset_h: 0,
 			offset_v: 0,
@@ -570,7 +570,7 @@
 		settings_dialog = new Dialog({
 			id: `${PLUGIN_ID}_settings`,
 			title: 'first_person_camera.dialog.title',
-			width: 560,
+			width: 640,
 			form: {
 				info: {
 					type: 'info',
@@ -581,8 +581,8 @@
 					label: 'first_person_camera.dialog.eye_preset',
 					value: last_eye_preset,
 					options: {
-						default: 'first_person_camera.dialog.eye.default',
 						attachable: 'first_person_camera.dialog.eye.attachable',
+						vanilla: 'first_person_camera.dialog.eye.vanilla',
 						custom: 'first_person_camera.dialog.eye.custom'
 					}
 				},

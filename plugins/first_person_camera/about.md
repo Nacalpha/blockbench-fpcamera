@@ -3,11 +3,11 @@ Adds a first person camera angle to the preview panel.
 ## Usage
 
 - Preview panel menu (⋮) → Angle → **First person view**.
-- The camera moves to the configured eye height (vanilla 1.62001 blocks) with the configured FOV (70 by default).
+- The camera moves to the configured eye height (default: the native Bedrock attachable preset 27.41) with the configured FOV (70 by default).
 - The preview is cropped to the game window aspect ratio and gets a crop border.
 - The last entry of the angle submenu, **First person view settings**, has:
   - framing (16:9 / 16:10 / 21:9 / 4:3 / custom),
-  - eye height (vanilla 25.92, the native Bedrock attachable preset 27.41, or a custom value; the input box shows up when you pick "Custom"),
+  - eye height (default: the native Bedrock attachable preset 27.41; 25.92 is the vanilla eye height; or a custom value; the input box shows up when you pick "Custom"),
   - FOV (default 70),
   - horizontal / vertical offset (default 0, model units, 16 = 1 block),
   - whether the crop frame is shown,
@@ -28,11 +28,11 @@ Adds a first person camera angle to the preview panel.
 ## 使用
 
 - 预览面板菜单（⋮）→ 角度 → **一人称位置**。
-- 相机移到设置的视线高度（原版 1.62001 格），FOV 默认 70°，可以改。
+- 相机移到设置的视线高度（默认是 Blockbench 附着物预设 27.41），FOV 默认 70°，可以改。
 - 预览按游戏窗口宽高比裁切，带裁切框。
 - 角度子菜单最后一项 **一人称视角设置**：
   - 画幅（16:9 / 16:10 / 21:9 / 4:3 / 自定义）
-  - 视线高度（原版 25.92 或 Blockbench 附着物预设 27.41，也可以自定义；选「自定义」才显示输入框）
+  - 视线高度（默认 Blockbench 附着物预设 27.41；25.92 是原版视线高度；也可以自定义，选「自定义」才显示输入框）
   - FOV（默认 70）
   - 水平 / 竖直偏移（默认 0，模型单位，16 = 1 格）
   - 显示裁切框
